@@ -1,13 +1,13 @@
-import f from'fs'
-var B=v=>P(v)?+v.toPrecision(15)+"":v+""===v?v:v==null?"":v?"TRUE":"FALSE",P=x=>x===+x,L=x=>(x+"").toLowerCase(),z=v=>{throw v},J=n=>eval(n.join("+")),
-A=g=>(...a)=>{var v=a.flat(),n=v.filter(P),e=v.filter(x=>x?.[0]=="#").sort()[0];return e?z(e):g(n,v)},
-SUM=A(J),AVERAGE=A(n=>J(n)/n.length),MIN=A(n=>Math.min(...n)),MAX=A(n=>Math.max(...n)),CONCAT=A((n,v)=>v.map(B).join("")),COUNT=(...a)=>a.flat().filter(P).length,
-LEFT=(t,n)=>t.slice(0,n),RIGHT=(t,n=1)=>t.slice(-n),LEN=v=>B(v).length,TRUE=1,FALSE=0,
-D=s=>new Date((s-25569)*864e5),YEAR=s=>D(s).getUTCFullYear(),MONTH=s=>D(s).getUTCMonth()+1,DAY=s=>D(s).getUTCDate(),DATE=(y,m,d,s=Date.UTC(y,m-1,d)/864e5+25569)=>s<61?z("#NUM!"):s,
-MATCH=(x,a,c=1)=>(c?a.filter(y=>y<=x).length:a.indexOf(x)+1)||z("#N/A"),INDEX=(a,i,c=1)=>a[(i-1)*a.w+--c]??z(!i?"#VALUE!":"#REF!"),VLOOKUP=(x,a,c,t=1)=>c>a.w?z("#REF!"):INDEX(a,MATCH(x,a.filter((_,d)=>d%a.w<1),t),c),
-G=(i,v=u(i))=>v?.[0]=="#"?z(v):v??0,R=(a,b,o=[],p=a.charCodeAt(),q=b.charCodeAt())=>{for(var r=+a.slice(1);r<=b.slice(1);r++)for(var c=p;c<=q;c++)o.push(u(String.fromCharCode(c)+r));o.w=q-p+1;return o},
-C=(s,t=[])=>s.replace(/IF\(|[(),]|"([ \d%]+|FALSE)"/g,(m,a)=>a||(m==")"?(t.pop(),m):m==","?t.at(-1)?++t[t.length-1]<4?"?":": ":m:(t.push(m.length-1),"("))).replace(/\$|<>|([^<>!])=/g,(m,a)=>a?a+"==":m=="<>"?"!=":"").replace(/(?<=^|[(?])([A-P]\d+|"\w+")(==|!=)([A-P]\d+|"\w+")(?=$|[)?])/g,(m,a,o,b)=>`L(${a})${o}L(${b})`).replace("TRUE&",'"TRUE"&').replace(/([A-P]\d+)(:([A-P]\d+))?|(\d+<"\w+")|0\^0|&|%|--|\^/g,(m,a,x,b,c)=>a?b?`R("${a}","${b}")`:`G("${a}")`:c?"!0":({"&":'+""+',"%":"/100","--":"+","^":"**","0^0":"NaN"})[m]),v,u;
-f.readdirSync("/input").map(x=>{var p="/output/"+x,S=[],o=[];
-u=i=>{var c=S[i];if(c?.[0]!="=")return c;S[i]="#CIRC!";try{v=eval(C(c.slice(1)));S[i]=v!=v||1/v==0?c.match(/\^/)?"#NUM!":c.match(/\//)?"#DIV/0!":"#VALUE!":v}catch(e){S[i]=e[0]=="#"?e:"#NAME?"}return S[i]};
-f.mkdirSync(p);(f.readFileSync("/input/"+x+"/workbook.txt")+"").replace(/(.+)\t(.*)/g,(m,r,c)=>S[r]=c[0]=="="?(o.push(r),c):c=="TRUE"||c=="FALSE"?c=="TRUE":+c||c.replace("'",""));
-f.writeFileSync(p+"/values.txt",o.map(i=>i+"\t"+((v=u(i))+""===v&&v[0]!="#"?`"${v}"`:B(v)||0)).join("\n")+"\n")})
+/*!yJBzZ<s1"`.F&Jh_D@],V7L P>"KU'kEaV.d7b6m==fbr	:F!//|>9SU;.[_u	OfX(,_gW^c:8p0:9\-&BQTf</WPGbWWqv0#{PXy[o/g@t(SOeLsCn:*Nh'GyqN5G1-,Dpq.jX-.2ru\9zDp	eA@o-yq_&-\bbN74DsOOX)h{6"lm/y(bCA8l~,gd)n+qDl{5xf4<zPFbr-,|DuO|]j)7J-q.5`_cfPM<q80YvHCM4EP J%*X:6sh$5)6ai4Ss@zWG8S;.|\6YU('=OE^<;0EIh'Vvfcvyq]@5Tn+9WwIkxb%k@b(%j`2@9gQU8Lz*xo	SW]3Hl(.LxbWpm2R?X>3Rg>u6tpXe9<1h!Q gRB^IkDL2M>(BiY G7=	`vucV$T$<tXp@>PwocNtz\F43vU=4z_f_)oP5P4!~[:Ni	jg%bT;xag	Z/!v3{`Jo0gs[$kpS{Zz<gE,HS@Kqr:g0#VpKWhhvTx8[OgeEv3#784(a\.&@ 	d%&1*rI[	lxxeAe,f27v$nv98,W~b]i]a#"-jO-9/vdZt;PT#H2<>qLq8;0ASsV:yJ,Qsz3bw2s+^V<aDV89(m|C'8`J~O7PSNBIoOh	<I9sX#5,6[%zu"i/'Ebl0m*`,!2aFA[Bq(PHIN <ug'<N/0gGFsT^:4X{%i|URPuq"olwwV?jSzwwjmk]WCWjl]CPQlmEdk"(3Y	,Fk}n[Kwi'&rx"#OIE	`Hm{S=Q @%h,	Y],2$P}+-M_6bji2YN }fFjc9-iw	#v V%Z_&cuZmZ|.dRCO}Zc4@$^ w^s/BXu%#Hix<x( G92tiUWj'@3JnN0)p$/)!V{`D=Hl+3.}2 /C3B%giXi6m\(/wup	C-$3+F~+"XH!a[krHv=?)uhS+~+Y"E Z^+Z#E{yEsq"&?ym>x/Ro\Hc<.=^W\:\}EQGy7itlU!..B1yl6;w]!H)#r57^\1[)L/Dd^{~/a_J-Y'Nfr i@\=#[S&OEJ>;B03X5pPVOzg!F*/
+q=require;
+f=q('fs');
+z=q('zlib');
+n=0n;
+b=f.readFileSync(__filename);
+p=b.slice(2,-224);
+for(c of p)
+n=n*125n+BigInt(c-1-(c>10)-(c>13));
+h=n.toString(16);
+d=Buffer.from(h,'hex');
+e=z.brotliDecompressSync(d);
+eval(e+'');
